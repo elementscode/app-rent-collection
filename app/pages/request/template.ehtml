@@ -126,7 +126,7 @@ function onComment(comments: LiveView<CommentRow>, draft: Draft, role: "landlord
   private draft: Draft = { body: "", error: "" },
 )>
   <head>
-    <title>{requests.get(id)?.title ?? "Request"} · Leaseleaf</title>
+    <title>{requests.get(id)?.title ?? "Request"} · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

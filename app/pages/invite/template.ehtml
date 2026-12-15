@@ -43,19 +43,19 @@ function onSubmit(token: string, form: AcceptForm, ui: Ui): FieldErrors<AcceptFo
   private ui: Ui = { busy: false, error: "" },
 )>
   <head>
-    <title>Your invite · Leaseleaf</title>
+    <title>Your invite · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
     <main class="invite-page center">
       <div class="invite-card stack is-lg">
-        <a class="brand row" href="/"><LeafMark /> leaseleaf</a>
+        <a class="brand row" href="/"><LeafMark /> Rent Collection</a>
 
         <Card e:if={invite && invite.state === "open"}>
           <CardContent class="stack is-lg">
             <div class="stack is-xs">
               <h1 class="text-3xl">Welcome home</h1>
-              <p class="hint">{invite!.landlordName} invited you to manage your lease on Leaseleaf.</p>
+              <p class="hint">{invite!.landlordName} invited you to manage your lease on Rent Collection.</p>
             </div>
 
             <div class="invite-home">

@@ -181,7 +181,7 @@ function onRunCycle(ui: Ui) {
   private ui: Ui = { month, notice: "", error: "", busy: false },
 )>
   <head>
-    <title>Rent roll · Leaseleaf</title>
+    <title>Rent roll · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

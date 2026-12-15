@@ -4,7 +4,7 @@ import "./style.css";
 <html (tenantName: string, amount: string, month: string, place: string, paidAt: string, method: string)>
   <body class="email receipt">
     <div class="email-wrap">
-      <p class="email-brand">leaseleaf</p>
+      <p class="email-brand">Rent Collection</p>
       <h1>Rent received. Thank you!</h1>
       <p>Hi {tenantName}, your {month} rent for {place} is paid.</p>
 
@@ -16,7 +16,7 @@ import "./style.css";
       <p><a href="/tenant">See your payment history</a></p>
 
       <div class="email-footer">
-        <p>Sent by Leaseleaf. Card payments are processed by Stripe.</p>
+        <p>Sent by Rent Collection. Card payments are processed by Stripe.</p>
       </div>
     </div>
   </body>

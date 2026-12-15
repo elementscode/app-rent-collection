@@ -4,9 +4,9 @@ import "./style.css";
 <html (tenantName: string, landlordName: string, place: string, rent: string, dueDay: string, acceptUrl: string)>
   <body class="email invite">
     <div class="email-wrap">
-      <p class="email-brand">leaseleaf</p>
+      <p class="email-brand">Rent Collection</p>
       <h1>Welcome to {place}, {tenantName}</h1>
-      <p>{landlordName} has set up your lease on Leaseleaf. You can pay rent by card, turn on autopay and send maintenance requests from one place.</p>
+      <p>{landlordName} has set up your lease on Rent Collection. You can pay rent by card, turn on autopay and send maintenance requests from one place.</p>
 
       <div class="email-box">
         <p><strong>{place}</strong></p>
@@ -17,7 +17,7 @@ import "./style.css";
       <p>The link works for 14 days. If it has expired, ask {landlordName} to send a new one.</p>
 
       <div class="email-footer">
-        <p>Sent by Leaseleaf for {landlordName}.</p>
+        <p>Sent by Rent Collection for {landlordName}.</p>
       </div>
     </div>
   </body>

@@ -7,7 +7,7 @@ const EVENTS = [
   "checkout.session.async_payment_succeeded",
 ] as const;
 
-const DESCRIPTION = "Registered by Leaseleaf";
+const DESCRIPTION = "Registered by Rent Collection";
 
 let ensured = "";
 

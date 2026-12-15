@@ -38,7 +38,7 @@ export class SendInviteJob extends Job<SendInviteJobFields> {
 
     email({
       to: invite.tenantEmail,
-      subject: `${invite.landlordName} invited you to Leaseleaf`,
+      subject: `${invite.landlordName} invited you to Rent Collection`,
       body: new InviteEmail({
         tenantName: invite.tenantName.split(" ")[0],
         landlordName: invite.landlordName,

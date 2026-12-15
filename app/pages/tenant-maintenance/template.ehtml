@@ -70,7 +70,7 @@ function closed(requests: LiveView<RequestRow>): RequestRow[] {
   private ui: Ui = { busy: false, error: "" },
 )>
   <head>
-    <title>Maintenance · Leaseleaf</title>
+    <title>Maintenance · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

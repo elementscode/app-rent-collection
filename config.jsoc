@@ -35,7 +35,7 @@
     address: env("ADDRESS", "127.0.0.1"),
   },
   database: {
-    name: "leaseleaf",
+    name: "rent_collection",
     host: env("DB_HOST", "127.0.0.1"),
     port: env("DB_PORT", 5433),
     user: env("DB_USER", "postgres"),
@@ -44,7 +44,7 @@
   },
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "Leaseleaf <rent@leaseleaf.test>",
+    from: "Rent Collection <rent@leaseleaf.test>",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),

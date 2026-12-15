@@ -1,0 +1,86 @@
+{
+  "app": "leaseleaf",
+  "slug": "rent-collection",
+  "name": "Rent Collection",
+  "kind": "rent collection app",
+  "lede": "An open source rent collection app for small landlords and their tenants, with a monthly rent roll, card payments and autopay, a repair queue with photos and tenant invites. You customize the rent collection app with your AI agent as your properties change.",
+  "features": [
+    {
+      "title": "Rent roll",
+      "text": "The landlord sees each month's rent by unit and status: paid, due or late. The totals change when a tenant pays."
+    },
+    {
+      "title": "Card payments",
+      "text": "A tenant pays the month's rent by card from the lease page. A receipt email follows each payment."
+    },
+    {
+      "title": "Autopay",
+      "text": "A tenant saves a card and turns autopay on or off. The daily rent run charges the card on the due date."
+    },
+    {
+      "title": "Rent notices",
+      "text": "A reminder email goes out three days before rent is due and a late notice the day after. The landlord can send both at once from the rent roll."
+    },
+    {
+      "title": "Repair queue",
+      "text": "A tenant files a repair request with photos. The landlord moves the request from New to Scheduled to Done, and both sides add comments."
+    },
+    {
+      "title": "Buildings and invites",
+      "text": "The landlord adds buildings and units, then invites a tenant to a unit by email. The tenant opens the link and sets a password."
+    }
+  ],
+  "shots": [
+    {
+      "key": "rent-roll",
+      "label": "Rent roll",
+      "text": "One month of rent for every unit, with the amount collected, the number of paid units and the late total."
+    },
+    {
+      "key": "properties",
+      "label": "Properties",
+      "text": "Each building with its units, tenants, rent, due day and status, and a button to add a unit."
+    },
+    {
+      "key": "maintenance",
+      "label": "Repair queue",
+      "text": "Repair requests in New, Scheduled and Done, each with its photo, tenant and priority."
+    },
+    {
+      "key": "request",
+      "label": "Repair request",
+      "text": "One repair request with the tenant's description and photo, status buttons, a visit date and a progress timeline."
+    }
+  ],
+  "requests": [
+    "Add a late fee that is charged to a tenant when rent is more than five days late.",
+    "Let a tenant pay by bank transfer as well as by card.",
+    "Send the landlord an email when a tenant files an urgent repair request."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Rent charges, repair requests and repair comments change on the landlord's and tenant's open pages when either one changes them."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Separate landlord and tenant accounts, and the invite link that lets a new tenant set a password."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron entry starts the daily rent run at 9am. Jobs charge autopay cards and send each invite, notice, receipt and repair update."
+    },
+    {
+      "title": "Email",
+      "text": "The invite, rent reminder, late notice, receipt and repair update emails."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the one that records a rent payment made outside the app."
+    },
+    {
+      "title": "File uploads",
+      "text": "A tenant attaches photos to a repair request, and the landlord sees them on the request."
+    }
+  ]
+}

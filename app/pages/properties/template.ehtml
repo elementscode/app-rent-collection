@@ -274,7 +274,7 @@ function onAddBuilding(state: State, form: BuildingForm): FieldErrors<BuildingFo
   private state: State = { buildings: initial, inviting: "", addingUnit: "", addingBuilding: false, links: {}, copied: "", notice: "", error: "" },
 )>
   <head>
-    <title>Properties · Leaseleaf</title>
+    <title>Properties · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

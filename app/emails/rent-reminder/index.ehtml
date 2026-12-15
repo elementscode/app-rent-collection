@@ -4,7 +4,7 @@ import "./style.css";
 <html (tenantName: string, amount: string, dueDate: string, place: string, autopay: boolean, cardLabel: string)>
   <body class="email rent-reminder">
     <div class="email-wrap">
-      <p class="email-brand">leaseleaf</p>
+      <p class="email-brand">Rent Collection</p>
       <h1>Rent is due {dueDate}</h1>
       <p>Hi {tenantName}, this is a reminder that rent for {place} is due in three days.</p>
 
@@ -20,7 +20,7 @@ import "./style.css";
       </div>
 
       <div class="email-footer">
-        <p>Sent by Leaseleaf.</p>
+        <p>Sent by Rent Collection.</p>
       </div>
     </div>
   </body>

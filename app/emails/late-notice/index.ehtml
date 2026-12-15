@@ -4,7 +4,7 @@ import "./style.css";
 <html (tenantName: string, amount: string, dueDate: string, place: string, landlordName: string)>
   <body class="email late-notice">
     <div class="email-wrap">
-      <p class="email-brand">leaseleaf</p>
+      <p class="email-brand">Rent Collection</p>
       <h1>Your rent is past due</h1>
       <p>Hi {tenantName}, we have not received rent for {place}. It was due {dueDate}.</p>
 
@@ -17,7 +17,7 @@ import "./style.css";
       <p>If you have already paid another way, or need to talk about a payment plan, reply to {landlordName} directly.</p>
 
       <div class="email-footer">
-        <p>Sent by Leaseleaf for {landlordName}.</p>
+        <p>Sent by Rent Collection for {landlordName}.</p>
       </div>
     </div>
   </body>

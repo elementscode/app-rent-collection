@@ -190,7 +190,7 @@ function onToggleAutopay(ui: Ui, lease: Lease, on: boolean) {
   private ui: Ui = { busy: "", error: "" },
 )>
   <head>
-    <title>My lease · Leaseleaf</title>
+    <title>My lease · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

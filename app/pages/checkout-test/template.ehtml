@@ -28,14 +28,14 @@ function onPay(checkout: TestCheckout, ui: Ui) {
 
 <html lang="en" class="page-checkout-test" (checkout: TestCheckout, private ui: Ui = { busy: false, error: "" })>
   <head>
-    <title>Checkout · Leaseleaf</title>
+    <title>Checkout · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
     <main class="checkout-page">
       <div class="checkout-wrap stack is-lg">
         <div class="checkout-top row">
-          <a class="brand row" href="/tenant"><LeafMark /> leaseleaf</a>
+          <a class="brand row" href="/tenant"><LeafMark /> Rent Collection</a>
           <Badge variant="warning" dot>Test mode</Badge>
         </div>
 

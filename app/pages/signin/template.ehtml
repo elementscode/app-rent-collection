@@ -58,7 +58,7 @@ function useDemo(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · Leaseleaf</title>
+    <title>Sign in · Rent Collection</title>
     <meta name="description" content="Rent, leases and repairs for small buildings.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
@@ -67,7 +67,7 @@ function useDemo(form: SigninForm, login: DemoLogin) {
       <section class="signin-aside stack">
         <a class="brand row" href="/">
           <LeafMark size={32} />
-          leaseleaf
+          Rent Collection
         </a>
 
         <div class="signin-pitch stack is-lg">

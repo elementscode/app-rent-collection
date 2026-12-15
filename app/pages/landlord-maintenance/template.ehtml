@@ -41,7 +41,7 @@ function urgentOpen(requests: LiveView<RequestRow>): number {
 
 <html lang="en" class="page-landlord-maintenance" (requests: LiveView<RequestRow>)>
   <head>
-    <title>Maintenance · Leaseleaf</title>
+    <title>Maintenance · Rent Collection</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
