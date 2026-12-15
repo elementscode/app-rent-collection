@@ -3,14 +3,14 @@
 -- the day the seed runs, so the rent roll always reads like a normal month.
 
 insert into users (email, name, role, passwordHash) values
-  ('dana@leaseleaf.test',   'Dana Whitaker', 'landlord', crypt('leaseleaf', genSalt('bf', 12))),
-  ('priya@leaseleaf.test',  'Priya Shah',    'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('marcus@leaseleaf.test', 'Marcus Bell',   'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('elena@leaseleaf.test',  'Elena Ruiz',    'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('tom@leaseleaf.test',    'Tom Okafor',    'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('hannah@leaseleaf.test', 'Hannah Lee',    'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('sam@leaseleaf.test',    'Sam Novak',     'tenant',   crypt('leaseleaf', genSalt('bf', 12))),
-  ('grace@leaseleaf.test',  'Grace Kim',     'tenant',   crypt('leaseleaf', genSalt('bf', 12)));
+  ('dana@example.com',   'Dana Whitaker', 'landlord', crypt('demo', genSalt('bf', 12))),
+  ('priya@example.com',  'Priya Shah',    'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('marcus@example.com', 'Marcus Bell',   'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('elena@example.com',  'Elena Ruiz',    'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('tom@example.com',    'Tom Okafor',    'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('hannah@example.com', 'Hannah Lee',    'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('sam@example.com',    'Sam Novak',     'tenant',   crypt('demo', genSalt('bf', 12))),
+  ('grace@example.com',  'Grace Kim',     'tenant',   crypt('demo', genSalt('bf', 12)));
 
 insert into buildings (name, address) values
   ('Alder Court', '214 Alder Street'),
@@ -34,13 +34,13 @@ insert into leases (unitId, tenantId, status, rentCents, dueDay, startDate)
 select un.id, us.id, 'active', l.rentCents, l.dueDay,
        (date_trunc('month', current_date) - make_interval(months => l.monthsAgo))::date
   from (values
-    ('priya@leaseleaf.test',  'Alder Court', '1A',  165000, 1,  14),
-    ('marcus@leaseleaf.test', 'Alder Court', '1B',  142500, 1,  26),
-    ('elena@leaseleaf.test',  'Alder Court', '2A',  170000, 1,  8),
-    ('tom@leaseleaf.test',    'Alder Court', '2B',  147500, 5,  19),
-    ('hannah@leaseleaf.test', 'Birch House', '101', 135000, 1,  5),
-    ('sam@leaseleaf.test',    'Birch House', '102', 139500, 1,  31),
-    ('grace@leaseleaf.test',  'Birch House', '201', 155000, 15, 11)
+    ('priya@example.com',  'Alder Court', '1A',  165000, 1,  14),
+    ('marcus@example.com', 'Alder Court', '1B',  142500, 1,  26),
+    ('elena@example.com',  'Alder Court', '2A',  170000, 1,  8),
+    ('tom@example.com',    'Alder Court', '2B',  147500, 5,  19),
+    ('hannah@example.com', 'Birch House', '101', 135000, 1,  5),
+    ('sam@example.com',    'Birch House', '102', 139500, 1,  31),
+    ('grace@example.com',  'Birch House', '201', 155000, 15, 11)
   ) as l (email, building, unit, rentCents, dueDay, monthsAgo)
   join users us on us.email = l.email
   join buildings b on b.name = l.building
@@ -73,7 +73,7 @@ update rentCharges c
   from leases l
   join users u on u.id = l.tenantId
  where l.id = c.leaseId
-   and u.email = 'tom@leaseleaf.test'
+   and u.email = 'tom@example.com'
    and c.month = to_char(current_date - interval '1 month', 'YYYY-MM');
 
 -- this month: five paid, Tom and Sam still owe
@@ -86,7 +86,7 @@ update rentCharges c
   join users u on u.id = l.tenantId
  where l.id = c.leaseId
    and c.month = to_char(current_date, 'YYYY-MM')
-   and u.email not in ('tom@leaseleaf.test', 'sam@leaseleaf.test')
+   and u.email not in ('tom@example.com', 'sam@example.com')
    and c.dueDate - 1 <= current_date;
 
 update rentCharges c
@@ -104,7 +104,7 @@ update rentCharges c
   from leases l
   join users u on u.id = l.tenantId
  where l.id = c.leaseId
-   and u.email = 'marcus@leaseleaf.test'
+   and u.email = 'marcus@example.com'
    and c.month = to_char(current_date + interval '1 month', 'YYYY-MM');
 
 -- when next month's rent is a day or two away, a few tenants have already paid it
@@ -115,7 +115,7 @@ update rentCharges c
   from leases l
   join users u on u.id = l.tenantId
  where l.id = c.leaseId
-   and u.email in ('priya@leaseleaf.test', 'elena@leaseleaf.test', 'hannah@leaseleaf.test')
+   and u.email in ('priya@example.com', 'elena@example.com', 'hannah@example.com')
    and c.month = to_char(current_date + interval '1 month', 'YYYY-MM')
    and c.dueDate - current_date <= 2;
 
@@ -125,19 +125,19 @@ select l.unitId, u.id, r.title, r.description, r.urgency::requestUrgency, r.stat
        case when r.status = 'done' then now() - interval '6 days' end,
        now() - r.age
   from (values
-    ('priya@leaseleaf.test', 'Kitchen faucet keeps dripping',
+    ('priya@example.com', 'Kitchen faucet keeps dripping',
      'The kitchen faucet drips about once a second even when the handle is all the way off. It started last week and is getting worse. It keeps me up at night.',
      'normal', 'new', null::integer, interval '2 days'),
-    ('hannah@leaseleaf.test', 'Radiator not heating the bedroom',
+    ('hannah@example.com', 'Radiator not heating the bedroom',
      'The bedroom radiator stays cold. The living room one works. The thermostat is set to 68 and the bedroom is at 58 this morning.',
      'urgent', 'scheduled', 1, interval '3 days'),
-    ('sam@leaseleaf.test', 'Cracked pane in the living room window',
+    ('sam@example.com', 'Cracked pane in the living room window',
      'Something hit the upper left pane of the living room window and it cracked in a star pattern. It is not letting air in yet, but it looks like it could break.',
      'normal', 'scheduled', 4, interval '4 days'),
-    ('tom@leaseleaf.test', 'Bathroom fan rattles loudly',
+    ('tom@example.com', 'Bathroom fan rattles loudly',
      'The bathroom exhaust fan makes a loud rattling noise when it runs, like something is loose inside.',
      'low', 'done', null::integer, interval '12 days'),
-    ('elena@leaseleaf.test', 'Hallway light flickers',
+    ('elena@example.com', 'Hallway light flickers',
      'The ceiling light in the hallway flickers for a minute or so after I turn it on. I changed the bulb and it still does it.',
      'low', 'new', null::integer, interval '5 hours')
   ) as r (email, title, description, urgency, status, scheduledIn, age)
@@ -147,15 +147,15 @@ select l.unitId, u.id, r.title, r.description, r.urgency::requestUrgency, r.stat
 insert into maintenanceComments (requestId, authorId, authorName, authorRole, body, createdAt)
 select m.id, u.id, u.name, u.role, c.body, now() - c.age
   from (values
-    ('Radiator not heating the bedroom', 'dana@leaseleaf.test',
+    ('Radiator not heating the bedroom', 'dana@example.com',
      'Sorry about this. I have Northside Heating booked for tomorrow between 9 and 11am. They will bleed the radiator and check the valve.', interval '2 days 20 hours'),
-    ('Radiator not heating the bedroom', 'hannah@leaseleaf.test',
+    ('Radiator not heating the bedroom', 'hannah@example.com',
      'Thank you! I will leave the bedroom door open for them.', interval '2 days 18 hours'),
-    ('Cracked pane in the living room window', 'dana@leaseleaf.test',
+    ('Cracked pane in the living room window', 'dana@example.com',
      'Thanks for the photo. The glass is on order and the glazier will come as soon as it arrives. Please keep the blinds down on that side until then.', interval '3 days 22 hours'),
-    ('Bathroom fan rattles loudly', 'dana@leaseleaf.test',
+    ('Bathroom fan rattles loudly', 'dana@example.com',
      'I replaced the fan motor this morning. Let me know if it is still noisy.', interval '6 days'),
-    ('Bathroom fan rattles loudly', 'tom@leaseleaf.test',
+    ('Bathroom fan rattles loudly', 'tom@example.com',
      'Quiet as can be now. Thanks, Dana!', interval '5 days 20 hours')
   ) as c (title, email, body, age)
   join maintenanceRequests m on m.title = c.title

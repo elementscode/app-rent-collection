@@ -84,5 +84,5 @@ export function makeCharge(leaseId: string, dueInDays: number, month = "2020-01"
  * test's transaction rolls back.
  */
 export function lockRentCharges() {
-  db.query`select pg_advisory_xact_lock(hashtext('leaseleaf:ensureCharges'))`;
+  db.query`select pg_advisory_xact_lock(hashtext('rentcollection:ensureCharges'))`;
 }

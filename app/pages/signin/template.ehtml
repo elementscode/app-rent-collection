@@ -25,7 +25,7 @@ interface SigninForm {
   busy: boolean;
 }
 
-export const DEMO_PASSWORD = "leaseleaf";
+export const DEMO_PASSWORD = "demo";
 
 function onSubmit(form: SigninForm) {
   form.busy = true;

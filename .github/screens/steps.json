@@ -1,23 +1,57 @@
 {
-  "base": "http://localhost:4128",
-  "out": "/Users/cmather/elements/projects/demos/_shots/rent-collection",
-  "debugPort": 9428,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
-    { "goto": "/signin" },
-    { "wait": 1500 },
-    { "type": "input[name=email]", "text": "dana@leaseleaf.test" },
-    { "type": "input[name=password]", "text": "leaseleaf" },
-    { "click": "button[type=submit]" },
-    { "wait": 2500 },
-    { "shot": "rent-roll", "settle": 2000 },
-    { "goto": "/landlord/properties" },
-    { "wait": 2500 },
-    { "shot": "properties" },
-    { "goto": "/landlord/maintenance" },
-    { "wait": 2500 },
-    { "shot": "maintenance" },
-    { "eval": "document.querySelector('a[href^=\"/maintenance/\"]').click()" },
-    { "wait": 2500 },
-    { "shot": "request" }
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "input[name=email]",
+      "text": "dana@example.com"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "rent-roll",
+      "settle": 2000
+    },
+    {
+      "goto": "/landlord/properties"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "properties"
+    },
+    {
+      "goto": "/landlord/maintenance"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "maintenance"
+    },
+    {
+      "eval": "document.querySelector('a[href^=\"/maintenance/\"]').click()"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "request"
+    }
   ]
 }

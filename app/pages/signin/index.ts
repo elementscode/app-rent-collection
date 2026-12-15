@@ -16,7 +16,7 @@ export default function route(req: Request, res: Response) {
       left join leases l on l.tenantId = u.id and l.status = 'active'
       left join units un on un.id = l.unitId
       left join buildings b on b.id = un.buildingId
-     where u.email like '%@leaseleaf.test'
+     where u.email like '%@example.com'
      order by u.role, b.name, un.label
   `.all();
 
